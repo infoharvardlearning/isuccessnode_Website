@@ -1,0 +1,498 @@
+/* ===================================================================
+   I-SUCCESSNODE POLICY CENTER STYLES
+   Clean, modern layout matching site aesthetics
+   =================================================================== */
+
+:root {
+  --policy-ink: #050505;
+  --policy-muted: #5f5f64;
+  --policy-paper: #f7f7f5;
+  --policy-surface: #ffffff;
+  --policy-blue: #2525ec;
+  --policy-blue2: #6d6dff;
+  --policy-lav: #e9e8ff;
+  --policy-line: #d9d9d7;
+  --policy-sans: 'Inter', ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Page Outer Wrapper */
+.policy-page-wrapper {
+  background: var(--policy-paper);
+  color: var(--policy-ink);
+  font-family: var(--policy-sans);
+  min-height: 100vh;
+  padding-top: 72px; /* Offset for fixed top navbar */
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Reading Progress Bar */
+.policy-progress-bar {
+  position: fixed;
+  top: 72px;
+  left: 0;
+  height: 4px;
+  background: var(--policy-blue);
+  z-index: 999;
+  transition: width 0.1s ease-out;
+}
+
+/* Main Container */
+.policy-main-container {
+  width: min(1240px, calc(100% - 2rem));
+  margin: 0 auto;
+}
+
+/* Hero Section (Policy & Home) */
+.home-hero,
+.policy-hero {
+  position: relative;
+  min-height: auto;
+  padding: clamp(3rem, 5vw, 4.5rem) clamp(1rem, 2vw, 2.5rem) 2rem;
+  overflow: hidden;
+}
+
+.home-hero::before,
+.policy-hero::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: 650px;
+  height: 650px;
+  right: -160px;
+  bottom: -260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--policy-lav), rgba(233, 232, 255, 0) 68%);
+  pointer-events: none;
+}
+
+.policy-eyebrow {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 1.2rem;
+  color: var(--policy-blue);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.home-hero h1,
+.policy-hero h1 {
+  position: relative;
+  z-index: 1;
+  max-width: 980px;
+  margin: 0;
+  font-size: clamp(2.8rem, 6.5vw, 5.5rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1.02;
+  color: var(--policy-ink);
+}
+
+.policy-intro {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+  margin: 1.5rem 0 0;
+  color: var(--policy-muted);
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+  line-height: 1.65;
+}
+
+/* In Brief Summary Box */
+.policy-summary-card {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 1.2rem;
+  margin-top: 2.5rem;
+  padding: 1.35rem 1.6rem;
+  border-left: 5px solid var(--policy-blue);
+  border-radius: 0.5rem;
+  background: var(--policy-lav);
+}
+
+.policy-summary-card b {
+  color: var(--policy-ink);
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.policy-summary-card p {
+  margin: 0;
+  color: var(--policy-ink);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+/* Two-column Policy Layout */
+.policy-layout {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 4rem;
+  padding: 1.5rem 1rem 6rem;
+  position: relative;
+}
+
+/* Table of Contents Sticky Sidebar */
+.policy-toc {
+  position: sticky;
+  top: 96px; /* Offset beneath main 72px navbar */
+  align-self: start;
+}
+
+.policy-toc > b {
+  display: block;
+  margin-bottom: 0.85rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--policy-muted);
+}
+
+.policy-toc a {
+  display: grid;
+  grid-template-columns: 2.2rem 1fr;
+  gap: 0.4rem;
+  padding: 0.65rem 0.5rem;
+  border-bottom: 1px solid var(--policy-line);
+  color: var(--policy-muted);
+  text-decoration: none;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  transition: all 0.2s ease;
+  border-radius: 4px;
+}
+
+.policy-toc a span {
+  color: var(--policy-blue);
+  font-weight: 800;
+}
+
+.policy-toc a:hover {
+  color: var(--policy-blue);
+  background: rgba(37, 37, 236, 0.04);
+  padding-left: 0.75rem;
+}
+
+.policy-toc a.active {
+  color: var(--policy-blue);
+  font-weight: 700;
+  border-left: 3px solid var(--policy-blue);
+  background: rgba(37, 37, 236, 0.05);
+  padding-left: 0.75rem;
+}
+
+/* Policy Content Sections */
+.policy-article {
+  min-width: 0;
+}
+
+.policy-section {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 1.25rem;
+  padding: 0 0 3rem;
+  margin-bottom: 3rem;
+  border-bottom: 1px solid var(--policy-line);
+  scroll-margin-top: 96px;
+}
+
+.policy-section-num {
+  display: grid;
+  width: 2.4rem;
+  height: 2.4rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--policy-blue);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.policy-section-body h2 {
+  margin: 0 0 1.2rem;
+  font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--policy-ink);
+  font-weight: 800;
+}
+
+.policy-section-body p {
+  margin: 0.85rem 0;
+  line-height: 1.7;
+  color: var(--policy-ink);
+  font-size: 0.98rem;
+}
+
+.policy-section-body ul {
+  margin: 1rem 0;
+  padding-left: 1.4rem;
+  list-style-type: disc;
+}
+
+.policy-section-body li {
+  margin: 0.6rem 0;
+  line-height: 1.65;
+  font-size: 0.98rem;
+}
+
+.policy-section-body li::marker {
+  color: var(--policy-blue);
+}
+
+.policy-section-body a {
+  color: var(--policy-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+}
+
+.policy-section-body a:hover {
+  color: var(--policy-blue2);
+}
+
+/* Callout Notice */
+.policy-section-body .callout {
+  margin: 1.5rem 0;
+  padding: 1.25rem 1.5rem;
+  border-radius: 0.8rem;
+  background: var(--policy-lav);
+  border-left: 4px solid var(--policy-blue);
+}
+
+.policy-section-body .callout b {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--policy-ink);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.policy-section-body .callout p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+/* Numbered Steps List (Service Delivery) */
+.policy-section-body .steps {
+  list-style: none !important;
+  padding: 0 !important;
+  counter-reset: step;
+  margin: 1.5rem 0;
+}
+
+.policy-section-body .steps li {
+  display: grid;
+  grid-template-columns: 2.4rem 1.4fr 2fr;
+  gap: 1.2rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--policy-line);
+  counter-increment: step;
+  align-items: baseline;
+}
+
+.policy-section-body .steps li:before {
+  content: counter(step, decimal-leading-zero);
+  color: var(--policy-blue);
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+.policy-section-body .steps li b {
+  font-size: 0.98rem;
+  color: var(--policy-ink);
+  font-weight: 700;
+}
+
+.policy-section-body .steps li span {
+  color: var(--policy-muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+/* Policy Center Home - Cards Grid */
+.policy-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  padding: 0 1rem 3rem;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.policy-card {
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  padding: 1.6rem;
+  border: 1px solid var(--policy-line);
+  border-radius: 1rem;
+  background: var(--policy-surface);
+  text-decoration: none;
+  box-shadow: 0 18px 50px rgba(34, 34, 88, 0.06);
+  transition: all 0.25s ease;
+}
+
+.policy-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--policy-blue);
+  box-shadow: 0 24px 60px rgba(37, 37, 236, 0.12);
+}
+
+.policy-card .card-num {
+  color: var(--policy-blue);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.policy-card h2 {
+  margin: 1.8rem 0 0.8rem;
+  font-size: 1.75rem;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+  color: var(--policy-ink);
+  font-weight: 800;
+}
+
+.policy-card p {
+  color: var(--policy-muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.policy-card > b {
+  margin-top: auto;
+  color: var(--policy-blue);
+  font-size: 0.82rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* Policy Direct Footer Card */
+.policy-direct-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 2.5rem clamp(1rem, 4vw, 4rem);
+  background: var(--policy-ink);
+  color: #ffffff;
+  font-size: 0.82rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 3rem;
+}
+
+.policy-direct-footer div {
+  display: flex;
+  flex-direction: column;
+  max-width: 48%;
+  gap: 0.35rem;
+}
+
+.policy-direct-footer b {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.policy-direct-footer span {
+  color: #aaa;
+  line-height: 1.5;
+}
+
+.policy-direct-footer a {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Responsive Media Queries */
+@media (max-width: 900px) {
+  .policy-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .policy-layout {
+    display: block;
+    padding-top: 1rem;
+  }
+  .policy-toc {
+    position: static;
+    margin-bottom: 2.5rem;
+    columns: 2;
+  }
+  .policy-toc > b {
+    column-span: all;
+  }
+  .policy-section-body .steps li {
+    grid-template-columns: 2.4rem 1fr;
+    gap: 0.6rem;
+  }
+  .policy-section-body .steps li span {
+    grid-column: 2;
+  }
+  .policy-summary-card {
+    display: block;
+  }
+  .policy-summary-card p {
+    margin-top: 0.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .home-hero,
+  .policy-hero {
+    min-height: auto;
+    padding: 2rem 1rem 1.5rem;
+  }
+  .home-hero h1,
+  .policy-hero h1 {
+    font-size: clamp(2.2rem, 10vw, 3.4rem);
+  }
+  .policy-grid {
+    grid-template-columns: 1fr;
+    padding-inline: 0;
+  }
+  .policy-card {
+    min-height: 240px;
+  }
+  .policy-layout {
+    padding-inline: 0;
+  }
+  .policy-section {
+    grid-template-columns: 2.2rem 1fr;
+    gap: 0.75rem;
+  }
+  .policy-section-num {
+    width: 2rem;
+    height: 2rem;
+    font-size: 0.7rem;
+  }
+  .policy-toc {
+    columns: 1;
+  }
+  .policy-direct-footer {
+    display: block;
+  }
+  .policy-direct-footer div {
+    max-width: 100%;
+  }
+  .policy-direct-footer div + div {
+    margin-top: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .policy-card {
+    transition: none;
+  }
+}

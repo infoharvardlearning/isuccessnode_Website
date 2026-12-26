@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home | ISUCCESSNODE</title>
+    <meta
+      name="description"
+      content="At I-SUCCESSNODE (OPC) Pvt Ltd, we believe that personal and professional growth should be accessible to everyone, anywhere, at any time."
+    />
+    <link rel="icon" type="image/png" href="/images/logo.png" />
+
+    <script>
+      // Fallback React Refresh Preamble
+      window.$RefreshReg$ = window.$RefreshReg$ || function() {};
+      window.$RefreshSig$ = window.$RefreshSig$ || function() { return function(type) { return type; }; };
+
+      // Unregister any rogue Service Worker from other projects on port 3000
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then(function(regs) {
+          for (var i = 0; i < regs.length; i++) {
+            regs[i].unregister();
+          }
+        }).catch(function() {});
+      }
+    </script>
+
+    <style>
+      body {
+        margin: 0;
+        background-color: #f0f0ee;
+        font-family: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
